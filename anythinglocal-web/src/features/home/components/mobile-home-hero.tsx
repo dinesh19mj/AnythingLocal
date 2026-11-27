@@ -337,37 +337,34 @@ export function MobileHomeHero() {
 
       {/* Single-Row Scrolling Dome-Arch Category Strip (Exact 4 Visible with Proper Gap) */}
       <div className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 pt-1">
-        {MOBILE_CATEGORIES.map((item) => {
-          const isMore = "isMore" in item && item.isMore;
-          return (
-            <Link
-              key={item.label}
-              href={item.href}
-              className="group flex w-[calc((100%-2.25rem)/4)] shrink-0 snap-start flex-col items-center text-center active:scale-95"
-            >
-              {isMore ? (
-                <div className="relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden rounded-b-2xl rounded-t-full bg-gradient-to-b from-[#E6F8EC] via-[#D4F3DF] to-[#9CE8B7] shadow-soft dark:from-[#0E3F38] dark:via-[#114A42] dark:to-[#00B83F]/35">
-                  <div className="absolute inset-x-0 bottom-0 h-[24%] bg-[#6EE798]/55 dark:bg-primary/25" />
-                  <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm transition-transform duration-200 group-hover:scale-105">
-                    <LayoutGrid className="h-5 w-5" />
-                  </span>
-                </div>
-              ) : (
-                <div className="relative aspect-square w-full overflow-hidden rounded-b-2xl rounded-t-full bg-muted shadow-soft ring-1 ring-black/[0.04] dark:ring-white/10">
-                  <img
-                    src={item.image}
-                    alt={item.label}
-                    className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
-                  />
-                </div>
-              )}
+        {MOBILE_CATEGORIES.map((item) => (
+          <Link
+            key={item.label}
+            href={item.href}
+            className="group flex w-[calc((100%-2.25rem)/4)] shrink-0 snap-start flex-col items-center text-center active:scale-95"
+          >
+            {"isMore" in item ? (
+              <div className="relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden rounded-b-2xl rounded-t-full bg-gradient-to-b from-[#E6F8EC] via-[#D4F3DF] to-[#9CE8B7] shadow-soft dark:from-[#0E3F38] dark:via-[#114A42] dark:to-[#00B83F]/35">
+                <div className="absolute inset-x-0 bottom-0 h-[24%] bg-[#6EE798]/55 dark:bg-primary/25" />
+                <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm transition-transform duration-200 group-hover:scale-105">
+                  <LayoutGrid className="h-5 w-5" />
+                </span>
+              </div>
+            ) : (
+              <div className="relative aspect-square w-full overflow-hidden rounded-b-2xl rounded-t-full bg-muted shadow-soft ring-1 ring-black/[0.04] dark:ring-white/10">
+                <img
+                  src={item.image}
+                  alt={item.label}
+                  className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
+                />
+              </div>
+            )}
 
-              <span className="mt-1.5 line-clamp-2 text-[11px] font-extrabold leading-tight tracking-tight text-foreground">
-                {item.label}
-              </span>
-            </Link>
-          );
-        })}
+            <span className="mt-1.5 line-clamp-2 text-[11px] font-extrabold leading-tight tracking-tight text-foreground">
+              {item.label}
+            </span>
+          </Link>
+        ))}
       </div>
 
       {/* 2 Illustrated Side-by-Side Action Cards (Matches Reference Design) */}
