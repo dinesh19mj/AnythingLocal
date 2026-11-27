@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="workBg" x1="60" y1="0" x2="60" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6F3FF"/>
+      <stop offset="100%" stop-color="#A6D5FF"/>
+    </linearGradient>
+    <linearGradient id="workPedTop" x1="60" y1="84" x2="60" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E3F0FC"/>
+    </linearGradient>
+    <linearGradient id="workPedSide" x1="28" y1="92" x2="92" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C8DFF5"/>
+      <stop offset="50%" stop-color="#EAF4FD"/>
+      <stop offset="100%" stop-color="#B0D0EE"/>
+    </linearGradient>
+    <linearGradient id="workVest" x1="40" y1="54" x2="76" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1E40AF"/>
+    </linearGradient>
+    <linearGradient id="workHelmet" x1="44" y1="18" x2="72" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="65%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#CA8A04"/>
+    </linearGradient>
+    <linearGradient id="workSkin" x1="48" y1="34" x2="68" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE0C2"/>
+      <stop offset="100%" stop-color="#F2B888"/>
+    </linearGradient>
+    <linearGradient id="workWrench" x1="72" y1="46" x2="96" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="50%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+    <filter id="workShadow" x="16" y="78" width="88" height="36" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#1E3A8A" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <!-- Studio backdrop -->
+  <rect width="120" height="120" fill="url(#workBg)"/>
+
+  <!-- 3D Pedestal -->
+  <g filter="url(#workShadow)">
+    <path d="M28 91 C28 96.5 42.3 101 60 101 C77.7 101 92 96.5 92 91 L92 97 C92 102.5 77.7 107 60 107 C42.3 107 28 102.5 28 97 Z" fill="url(#workPedSide)"/>
+    <ellipse cx="60" cy="91" rx="32" ry="9.5" fill="url(#workPedTop)"/>
+  </g>
+
+  <!-- Contact shadow -->
+  <ellipse cx="59" cy="91" rx="22" ry="4.5" fill="#1D4ED8" fill-opacity="0.16"/>
+
+  <!-- Worker Overalls / Torso -->
+  <path d="M36 88 C36 67 43 57 56 57 C69 57 76 67 76 88 C76 90.5 74 92 71 92 L41 92 C38 92 36 90.5 36 88 Z" fill="url(#workVest)"/>
+  <!-- High-vis safety stripes -->
+  <rect x="44" y="64" width="4" height="28" rx="1.5" fill="#FDE047" opacity="0.9"/>
+  <rect x="64" y="64" width="4" height="28" rx="1.5" fill="#FDE047" opacity="0.9"/>
+  <rect x="40" y="78" width="32" height="4" rx="1.5" fill="#FDE047" opacity="0.85"/>
+  <!-- White undershirt V -->
+  <path d="M49 57 L56 66 L63 57 Z" fill="#F8FAFC"/>
+
+  <!-- Face -->
+  <circle cx="56" cy="43" r="12.5" fill="url(#workSkin)"/>
+  <circle cx="51.8" cy="43.5" r="1.4" fill="#1E293B"/>
+  <circle cx="60.2" cy="43.5" r="1.4" fill="#1E293B"/>
+  <path d="M52.5 48.2 Q56 51 59.5 48.2" stroke="#9A5B32" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+
+  <!-- 3D Yellow Hard Hat -->
+  <path d="M41.5 38 C41.5 27.5 47.5 21 56 21 C64.5 21 70.5 27.5 70.5 38 Z" fill="url(#workHelmet)"/>
+  <!-- Helmet center ridge -->
+  <rect x="53.5" y="19.5" width="5" height="16" rx="2.5" fill="#FEF08A"/>
+  <!-- Helmet brim -->
+  <rect x="38.5" y="36" width="35" height="4.8" rx="2.4" fill="#EAB308"/>
+  <path d="M43 37.5 L68 37.5" stroke="#FEF9C3" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- 3D Metallic Wrench -->
+  <g transform="rotate(18 82 70)">
+    <rect x="78" y="60" width="7" height="29" rx="3.5" fill="url(#workWrench)" stroke="#475569" stroke-width="0.8"/>
+    <path d="M74 52 C74 47 78 44 82 44 C86 44 90 47 90 52 C90 56 87 59.5 84.5 60.5 L78.5 60.5 C76 59.5 74 56 74 52 Z" fill="url(#workWrench)" stroke="#475569" stroke-width="0.8"/>
+    <!-- Wrench jaw cutout -->
+    <path d="M79 44 L85 44 L84 52.5 L80 52.5 Z" fill="#B5DCFF"/>
+    <circle cx="81.5" cy="84" r="1.6" fill="#475569"/>
+  </g>
+
+  <!-- Subtle sparkles -->
+  <path d="M27 36 L28.5 32 L30 36 L34 37.5 L30 39 L28.5 43 L27 39 L23 37.5 Z" fill="#FFFFFF" opacity="0.9"/>
+  <circle cx="94" cy="34" r="2.2" fill="#FFFFFF" opacity="0.8"/>
+</svg>
