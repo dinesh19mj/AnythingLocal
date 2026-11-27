@@ -58,7 +58,7 @@ export default function AuthLayout({
             <Link href="/" className="lg:hidden">
               <BrandLogo height={28} />
             </Link>
-            <div className="ml-auto flex items-center gap-3">
+            <div className="ml-auto hidden items-center gap-3 lg:flex">
               <ThemeToggle compact />
             </div>
           </div>
