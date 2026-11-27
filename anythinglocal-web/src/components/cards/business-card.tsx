@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import {
+  ArrowRight,
   BadgeCheck,
   Bookmark,
   MapPin,
@@ -12,12 +13,8 @@ import {
   Store,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  RatingDisplay,
-  VerificationBadge,
-} from "@/components/common/status-badges";
+import { VerificationBadge } from "@/components/common/status-badges";
 import { EnquiryDialog } from "@/components/dialogs/enquiry-dialog";
 import { useLocationStore } from "@/stores/use-location-store";
 import { formatDistance, cn } from "@/lib/utils/cn";
@@ -39,15 +36,15 @@ export function BusinessCard({
     <>
       <Card
         className={cn(
-          "group flex flex-col overflow-hidden hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-card",
-          featuredLayout && "w-[225px] shrink-0 snap-start lg:w-[340px]"
+          "group flex flex-col overflow-hidden rounded-3xl border-slate-200/80 bg-white shadow-[0_8px_24px_rgba(0,59,53,0.05)] transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-card lg:border-border/80 lg:bg-card",
+          featuredLayout && "w-[252px] shrink-0 snap-start lg:w-[348px]"
         )}
       >
         {/* Cover Image */}
         <div
           className={cn(
-            "relative w-full overflow-hidden bg-muted",
-            featuredLayout ? "h-28 lg:h-36" : "h-36"
+            "relative w-full overflow-hidden bg-slate-100 lg:bg-muted",
+            featuredLayout ? "h-32 lg:h-40" : "h-40"
           )}
         >
           <img
@@ -55,154 +52,185 @@ export function BusinessCard({
             alt={business.name}
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-brand-darkBg/65 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#062D2B]/75 via-[#062D2B]/15 to-black/15" />
 
-          <div className="absolute left-2.5 top-2.5 flex flex-wrap gap-1 lg:left-3 lg:top-3 lg:gap-1.5">
+          {/* Top Left Status Pills */}
+          <div className="absolute left-2.5 top-2.5 flex flex-wrap items-center gap-1.5 lg:left-3 lg:top-3">
             {business.isFeatured && (
-              <Badge
-                variant="lime"
-                className={cn("shadow-sm", featuredLayout && "hidden lg:inline-flex")}
+              <span
+                className={cn(
+                  "inline-flex items-center gap-1 rounded-full bg-[#A6EF32] px-2.5 py-0.5 text-[10px] font-extrabold text-[#062D2B] shadow-sm",
+                  featuredLayout && "hidden lg:inline-flex"
+                )}
               >
-                <Sparkles className="h-3 w-3" /> Featured
-              </Badge>
+                <Sparkles className="h-2.5 w-2.5" />
+                Featured
+              </span>
             )}
-            <Badge
-              variant={business.openStatus === "open" ? "success" : "secondary"}
-              className="bg-card/90 px-2 py-0.5 text-[10px] backdrop-blur-sm lg:px-2.5 lg:text-xs"
+            <span
+              className={cn(
+                "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold shadow-sm backdrop-blur-md",
+                business.openStatus === "open"
+                  ? "bg-white/95 text-[#008A2F]"
+                  : "bg-white/90 text-slate-600"
+              )}
             >
+              <span
+                className={cn(
+                  "h-1.5 w-1.5 rounded-full",
+                  business.openStatus === "open"
+                    ? "bg-[#00B83F]"
+                    : "bg-slate-400"
+                )}
+              />
               {business.openStatus === "open" ? "Open" : "Closed"}
-            </Badge>
+            </span>
           </div>
 
+          {/* Top Right Bookmark */}
           <button
             type="button"
             onClick={() => {
               toggleSavedBusiness(business.id);
               toast.success(
-                isSaved ? "Removed from saved businesses" : `Saved ${business.name}`
+                isSaved
+                  ? "Removed from saved businesses"
+                  : `Saved ${business.name}`
               );
             }}
             aria-label={isSaved ? "Remove business" : "Save business"}
-            className="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-card/90 text-foreground backdrop-blur-sm transition-colors hover:bg-card lg:right-3 lg:top-3 lg:h-8 lg:w-8"
+            className={cn(
+              "absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full shadow-sm backdrop-blur-md transition active:scale-95 lg:right-3 lg:top-3 lg:h-8 lg:w-8",
+              isSaved
+                ? "bg-[#00B83F] text-white"
+                : "bg-white/90 text-slate-700 hover:bg-white"
+            )}
           >
             <Bookmark
-              className={cn(
-                "h-3.5 w-3.5 lg:h-4 lg:w-4",
-                isSaved && "fill-primary text-primary"
-              )}
+              className={cn("h-3.5 w-3.5", isSaved && "fill-current")}
             />
           </button>
 
-          {/* Mobile rating & distance overlay pills */}
-          {featuredLayout && (
-            <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between lg:hidden">
-              <span className="inline-flex items-center gap-1 rounded-full bg-card/95 px-2 py-0.5 text-[10px] font-bold text-foreground shadow-sm">
-                <Star className="h-2.5 w-2.5 fill-amber-400 text-amber-400" />
+          {/* Bottom Overlay: Shop Logo + Rating/Distance */}
+          <div className="absolute inset-x-2.5 bottom-2.5 flex items-end justify-between gap-2 lg:inset-x-3.5 lg:bottom-3">
+            <img
+              src={business.logoUrl}
+              alt={`${business.name} logo`}
+              className={cn(
+                "rounded-xl border-2 border-white bg-white object-cover shadow-md",
+                featuredLayout ? "h-10 w-10 lg:h-12 lg:w-12" : "h-12 w-12"
+              )}
+            />
+
+            <div className="flex items-center gap-1.5">
+              <span className="inline-flex items-center gap-0.5 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-extrabold text-[#062D2B] shadow-sm">
+                <Star className="h-2.5 w-2.5 fill-amber-400 text-amber-500" />
                 {business.rating.toFixed(1)}
               </span>
-              <span className="rounded-full bg-black/55 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
+              <span className="rounded-full bg-[#062D2B]/75 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur-sm">
                 {business.distanceKm.toFixed(1)} km
               </span>
             </div>
-          )}
-
-          {/* Desktop overlapping logo */}
-          <img
-            src={business.logoUrl}
-            alt={`${business.name} logo`}
-            className={cn(
-              "absolute -bottom-5 left-4 h-12 w-12 rounded-xl border-2 border-card bg-card object-cover shadow-soft",
-              featuredLayout && "hidden lg:block"
-            )}
-          />
+          </div>
         </div>
 
-        {/* COMPACT MOBILE CAROUSEL BODY (< lg) */}
+        {/* COMPACT MOBILE CAROUSEL BODY (< lg) — LIGHT THEME ONLY */}
         {featuredLayout && (
-          <div className="flex flex-1 flex-col justify-between p-3 lg:hidden">
+          <div className="flex flex-1 flex-col justify-between p-3.5 lg:hidden">
             <div>
-              <div className="flex items-center gap-1">
-                <span className="truncate text-[11px] font-semibold text-primary">
+              <div className="flex items-center gap-1.5">
+                <span className="truncate rounded-full bg-[#E8F8EE] px-2 py-0.5 text-[10px] font-extrabold text-[#008A2F]">
                   {business.category}
                 </span>
                 {business.isVerified && (
-                  <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-primary" />
+                  <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-[#00B83F]" />
                 )}
               </div>
               <Link
                 href={`/businesses/${business.slug}`}
-                className="mt-1 line-clamp-2 text-xs font-extrabold leading-snug text-foreground"
+                className="mt-2 line-clamp-2 block text-[13px] font-extrabold leading-snug text-[#062D2B]"
               >
                 {business.name}
               </Link>
+              <p className="mt-1 flex items-center gap-1 truncate text-[11px] font-medium text-slate-500">
+                <MapPin className="h-3 w-3 shrink-0 text-[#00B83F]" />
+                <span className="truncate">
+                  {business.location.split(",")[0]}
+                </span>
+              </p>
             </div>
 
-            <div className="mt-3 flex items-center justify-between gap-2 border-t border-border pt-2.5">
+            <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5">
               <Link
                 href={`/businesses/${business.slug}`}
-                className="text-[11px] font-bold text-muted-foreground hover:text-primary"
+                className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 hover:text-[#00B83F]"
               >
+                <Store className="h-3 w-3" />
                 View Store
               </Link>
-              <Button
-                size="sm"
-                className="h-7 rounded-lg px-2.5 text-[11px] font-bold"
+              <button
+                type="button"
                 onClick={() => setEnquiryOpen(true)}
+                className="inline-flex h-8 items-center gap-1 rounded-xl bg-gradient-to-r from-[#00B83F] to-[#16A34A] px-3 text-[11px] font-extrabold text-white shadow-[0_6px_14px_rgba(0,184,63,0.25)] active:scale-95"
               >
                 Contact
-              </Button>
+                <ArrowRight className="h-3 w-3" />
+              </button>
             </div>
           </div>
         )}
 
-        {/* FULL DESKTOP / GRID BODY */}
+        {/* FULL DESKTOP & GRID BODY */}
         <div
           className={cn(
-            "flex flex-1 flex-col justify-between p-5 pt-7",
+            "flex flex-1 flex-col justify-between p-4 lg:p-5",
             featuredLayout && "hidden lg:flex"
           )}
         >
           <div>
             <div className="flex items-start justify-between gap-2">
-              <div>
+              <div className="min-w-0">
+                <span className="inline-block rounded-full bg-[#E8F8EE] px-2.5 py-0.5 text-[11px] font-extrabold text-[#008A2F] lg:bg-primary/10 lg:text-primary">
+                  {business.category}
+                </span>
                 <Link
                   href={`/businesses/${business.slug}`}
-                  className="line-clamp-1 text-base font-bold text-foreground transition-colors hover:text-primary"
+                  className="mt-1.5 line-clamp-1 block text-base font-extrabold text-[#062D2B] transition-colors hover:text-[#00B83F] lg:text-foreground lg:hover:text-primary"
                 >
                   {business.name}
                 </Link>
-                <p className="text-xs font-semibold text-primary">
-                  {business.category}
-                </p>
               </div>
               <VerificationBadge verified={business.isVerified} />
             </div>
 
-            <div className="mt-2.5 flex items-center justify-between">
-              <RatingDisplay
-                rating={business.rating}
-                reviewCount={business.reviewCount}
-                compact
-              />
-              <span className="text-xs font-medium text-muted-foreground">
+            <div className="mt-3 flex items-center justify-between gap-2 rounded-2xl bg-[#F5F8F5] px-3 py-2 text-xs text-slate-600 lg:bg-muted/45 lg:text-muted-foreground">
+              <p className="flex min-w-0 items-center gap-1.5 font-semibold">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#00B83F] lg:text-primary" />
+                <span className="truncate">{business.location}</span>
+              </p>
+              <span className="shrink-0 font-bold text-[#062D2B] lg:text-foreground">
                 {formatDistance(business.distanceKm)}
               </span>
             </div>
-
-            <p className="mt-2.5 flex items-center gap-1.5 text-xs text-muted-foreground">
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-primary" />
-              <span className="truncate">{business.location}</span>
-            </p>
           </div>
 
-          <div className="mt-4 grid grid-cols-2 gap-2">
-            <Button variant="outline" size="sm" asChild>
+          <div className="mt-4 grid grid-cols-2 gap-2.5">
+            <Button
+              variant="outline"
+              size="sm"
+              className="h-10 rounded-xl font-bold"
+              asChild
+            >
               <Link href={`/businesses/${business.slug}`}>
                 <Store className="h-3.5 w-3.5" />
                 View Store
               </Link>
             </Button>
-            <Button size="sm" onClick={() => setEnquiryOpen(true)}>
+            <Button
+              size="sm"
+              className="h-10 rounded-xl bg-gradient-to-r from-[#00B83F] to-[#16A34A] font-extrabold text-white shadow-[0_6px_16px_rgba(0,184,63,0.24)] hover:opacity-95"
+              onClick={() => setEnquiryOpen(true)}
+            >
               <PhoneCall className="h-3.5 w-3.5" />
               Contact
             </Button>
