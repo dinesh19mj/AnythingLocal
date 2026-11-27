@@ -1,4 +1,4 @@
-const CACHE_NAME = "anythinglocal-static-v1";
+const CACHE_NAME = "anythinglocal-static-v2";
 const OFFLINE_URL = "/offline";
 
 const STATIC_ASSETS = [
@@ -9,6 +9,9 @@ const STATIC_ASSETS = [
   "/logos/logo-dark.svg",
   "/logos/logo-icon.svg",
   "/icons/favicon.svg",
+  "/icons/icon-192.png",
+  "/icons/icon-512.png",
+  "/icons/apple-touch-icon.png",
 ];
 
 self.addEventListener("install", (event) => {

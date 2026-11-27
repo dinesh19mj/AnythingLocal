@@ -4,6 +4,7 @@ import * as React from "react";
 import { ThemeProvider, useTheme } from "next-themes";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "sonner";
+import { PwaInstallPrompt } from "@/components/common/pwa-install-prompt";
 
 function MobileLightThemeGuard() {
   const { setTheme, resolvedTheme } = useTheme();
@@ -69,6 +70,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
         <MobileLightThemeGuard />
         <PwaRegistrar />
         {children}
+        <PwaInstallPrompt />
         <Toaster position="top-right" richColors closeButton />
       </QueryClientProvider>
     </ThemeProvider>

@@ -30,8 +30,16 @@ export const metadata: Metadata = {
     "contractors",
   ],
   icons: {
-    icon: "/icons/favicon.svg",
-    apple: "/logos/logo-icon.svg",
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/icons/apple-touch-icon.png",
+  },
+  appleWebApp: {
+    capable: true,
+    title: SITE_CONFIG.name,
+    statusBarStyle: "default",
   },
   openGraph: {
     type: "website",
