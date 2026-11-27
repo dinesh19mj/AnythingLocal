@@ -130,11 +130,9 @@ const MOBILE_CATEGORIES = [
 const RECENT_OPPORTUNITIES = [
   {
     tag: "Workers",
-    tagStyle:
-      "bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300",
-    priceStyle: "text-amber-600 dark:text-amber-400",
-    ctaStyle:
-      "border-amber-200 bg-amber-50/70 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300",
+    tagStyle: "bg-amber-100 text-amber-800",
+    priceStyle: "text-amber-600",
+    ctaStyle: "border-amber-200 bg-amber-50/70 text-amber-800",
     image: "/images/categories/construction.jpg",
     time: "2h ago",
     title: "2 Carpenters - 5 Days",
@@ -145,11 +143,9 @@ const RECENT_OPPORTUNITIES = [
   },
   {
     tag: "Service",
-    tagStyle:
-      "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300",
-    priceStyle: "text-emerald-600 dark:text-emerald-400",
-    ctaStyle:
-      "border-emerald-200 bg-emerald-50/70 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300",
+    tagStyle: "bg-emerald-100 text-emerald-700",
+    priceStyle: "text-emerald-600",
+    ctaStyle: "border-emerald-200 bg-emerald-50/70 text-emerald-700",
     image: "/images/categories/home-care.jpg",
     time: "4h ago",
     title: "3 BHK House Painting",
@@ -160,11 +156,9 @@ const RECENT_OPPORTUNITIES = [
   },
   {
     tag: "Catering",
-    tagStyle:
-      "bg-orange-100 text-orange-700 dark:bg-orange-500/20 dark:text-orange-300",
-    priceStyle: "text-orange-600 dark:text-orange-400",
-    ctaStyle:
-      "border-orange-200 bg-orange-50/70 text-orange-700 dark:border-orange-500/30 dark:bg-orange-500/10 dark:text-orange-300",
+    tagStyle: "bg-orange-100 text-orange-700",
+    priceStyle: "text-orange-600",
+    ctaStyle: "border-orange-200 bg-orange-50/70 text-orange-700",
     image: "/images/categories/catering.jpg",
     time: "5h ago",
     title: "Engagement Catering (150)",
@@ -175,11 +169,9 @@ const RECENT_OPPORTUNITIES = [
   },
   {
     tag: "Electrical",
-    tagStyle:
-      "bg-cyan-100 text-cyan-700 dark:bg-cyan-500/20 dark:text-cyan-300",
-    priceStyle: "text-cyan-600 dark:text-cyan-400",
-    ctaStyle:
-      "border-cyan-200 bg-cyan-50/70 text-cyan-700 dark:border-cyan-500/30 dark:bg-cyan-500/10 dark:text-cyan-300",
+    tagStyle: "bg-cyan-100 text-cyan-700",
+    priceStyle: "text-cyan-600",
+    ctaStyle: "border-cyan-200 bg-cyan-50/70 text-cyan-700",
     image: "/images/categories/electrical-plumbing.jpg",
     time: "6h ago",
     title: "Showroom Wiring & Lights",
@@ -190,11 +182,9 @@ const RECENT_OPPORTUNITIES = [
   },
   {
     tag: "Materials",
-    tagStyle:
-      "bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300",
-    priceStyle: "text-amber-600 dark:text-amber-400",
-    ctaStyle:
-      "border-amber-200 bg-amber-50/70 text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300",
+    tagStyle: "bg-amber-100 text-amber-700",
+    priceStyle: "text-amber-600",
+    ctaStyle: "border-amber-200 bg-amber-50/70 text-amber-700",
     image: "/images/categories/building-materials.jpg",
     time: "8h ago",
     title: "Terrace Waterproofing Team",
@@ -344,14 +334,14 @@ export function MobileHomeHero() {
             className="group flex w-[calc((100%-2.25rem)/4)] shrink-0 snap-start flex-col items-center text-center active:scale-95"
           >
             {"isMore" in item ? (
-              <div className="relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden rounded-b-2xl rounded-t-full bg-gradient-to-b from-[#E6F8EC] via-[#D4F3DF] to-[#9CE8B7] shadow-soft dark:from-[#0E3F38] dark:via-[#114A42] dark:to-[#00B83F]/35">
-                <div className="absolute inset-x-0 bottom-0 h-[24%] bg-[#6EE798]/55 dark:bg-primary/25" />
+              <div className="relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden rounded-b-2xl rounded-t-full bg-gradient-to-b from-[#E6F8EC] via-[#D4F3DF] to-[#9CE8B7] shadow-soft">
+                <div className="absolute inset-x-0 bottom-0 h-[24%] bg-[#6EE798]/55" />
                 <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm transition-transform duration-200 group-hover:scale-105">
                   <LayoutGrid className="h-5 w-5" />
                 </span>
               </div>
             ) : (
-              <div className="relative aspect-square w-full overflow-hidden rounded-b-2xl rounded-t-full bg-muted shadow-soft ring-1 ring-black/[0.04] dark:ring-white/10">
+              <div className="relative aspect-square w-full overflow-hidden rounded-b-2xl rounded-t-full bg-muted shadow-soft ring-1 ring-black/[0.04]">
                 <img
                   src={item.image}
                   alt={item.label}
@@ -372,7 +362,7 @@ export function MobileHomeHero() {
         {/* Left: Post Need */}
         <Link
           href="/requirements/new"
-          className="group relative flex items-center justify-between gap-1 overflow-hidden rounded-2xl border border-[#BCEFD0] bg-gradient-to-r from-[#E4FAEC] via-[#F2FDF6] to-white px-2 py-2.5 shadow-soft transition-transform active:scale-[0.98] dark:border-emerald-500/25 dark:from-[#0C3831] dark:via-[#102D2A] dark:to-[#102D2A]"
+          className="group relative flex items-center justify-between gap-1 overflow-hidden rounded-2xl border border-[#BCEFD0] bg-gradient-to-r from-[#E4FAEC] via-[#F2FDF6] to-white px-2 py-2.5 shadow-soft transition-transform active:scale-[0.98]"
         >
           {/* Decorative bottom-right emerald wave */}
           <svg
@@ -399,7 +389,7 @@ export function MobileHomeHero() {
               alt="Post Need"
               className="h-9 w-9 shrink-0 object-contain drop-shadow-sm transition-transform duration-200 group-hover:scale-105"
             />
-            <p className="whitespace-nowrap text-[11.5px] font-extrabold leading-tight tracking-tight text-[#0B2E2B] dark:text-foreground">
+            <p className="whitespace-nowrap text-[11.5px] font-extrabold leading-tight tracking-tight text-[#0B2E2B]">
               Post Need
             </p>
           </div>
@@ -412,7 +402,7 @@ export function MobileHomeHero() {
         {/* Right: List Business */}
         <Link
           href="/register?role=business"
-          className="group relative flex items-center justify-between gap-1 overflow-hidden rounded-2xl border border-[#C9E1FA] bg-gradient-to-r from-[#E8F2FF] via-[#F4F9FF] to-white px-2 py-2.5 shadow-soft transition-transform active:scale-[0.98] dark:border-sky-500/25 dark:from-[#0E2F3D] dark:via-[#102D2A] dark:to-[#102D2A]"
+          className="group relative flex items-center justify-between gap-1 overflow-hidden rounded-2xl border border-[#C9E1FA] bg-gradient-to-r from-[#E8F2FF] via-[#F4F9FF] to-white px-2 py-2.5 shadow-soft transition-transform active:scale-[0.98]"
         >
           {/* Decorative bottom-right sky wave */}
           <svg
@@ -439,7 +429,7 @@ export function MobileHomeHero() {
               alt="List Business"
               className="h-9 w-9 shrink-0 object-contain drop-shadow-sm transition-transform duration-200 group-hover:scale-105"
             />
-            <p className="whitespace-nowrap text-[11.5px] font-extrabold leading-tight tracking-tight text-[#0B2E2B] dark:text-foreground">
+            <p className="whitespace-nowrap text-[11.5px] font-extrabold leading-tight tracking-tight text-[#0B2E2B]">
               List Business
             </p>
           </div>

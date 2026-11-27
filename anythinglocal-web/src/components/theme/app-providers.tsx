@@ -6,28 +6,25 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "sonner";
 
 function MobileLightThemeGuard() {
-  const { resolvedTheme } = useTheme();
+  const { setTheme, resolvedTheme } = useTheme();
 
   React.useEffect(() => {
     const mq = window.matchMedia("(max-width: 1023px)");
 
-    const apply = () => {
+    const enforce = () => {
       if (mq.matches) {
-        document.documentElement.classList.remove("dark");
-        document.documentElement.style.colorScheme = "light";
-      } else if (resolvedTheme === "dark") {
-        document.documentElement.classList.add("dark");
-        document.documentElement.style.colorScheme = "dark";
-      } else {
+        if (resolvedTheme !== "light") {
+          setTheme("light");
+        }
         document.documentElement.classList.remove("dark");
         document.documentElement.style.colorScheme = "light";
       }
     };
 
-    apply();
-    mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
-  }, [resolvedTheme]);
+    enforce();
+    mq.addEventListener("change", enforce);
+    return () => mq.removeEventListener("change", enforce);
+  }, [resolvedTheme, setTheme]);
 
   return null;
 }
@@ -64,7 +61,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   return (
     <ThemeProvider
       attribute="class"
-      defaultTheme="system"
+      defaultTheme="light"
       enableSystem
       disableTransitionOnChange
     >

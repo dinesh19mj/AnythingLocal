@@ -115,7 +115,7 @@ export function CategoriesMobile({ categories }: { categories: Category[] }) {
       {/* Compact Post Requirement Strip */}
       <Link
         href="/requirements/new"
-        className="flex items-center justify-between gap-3 rounded-2xl border border-emerald-200/80 bg-[#EFF8F2] px-4 py-3 active:scale-[0.98] dark:border-brand-borderDark dark:bg-card"
+        className="flex items-center justify-between gap-3 rounded-2xl border border-emerald-200/80 bg-[#EFF8F2] px-4 py-3 active:scale-[0.98]"
       >
         <div className="flex min-w-0 items-center gap-3">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
