@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" fill="#062D2B" />
+  <circle cx="256" cy="230" r="120" fill="#102D2A" />
+  <g transform="translate(176, 150) scale(2.5)">
+    <ellipse cx="32" cy="34" rx="28" ry="11" transform="rotate(-18 32 34)" stroke="#A6EF32" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="68 18" />
+    <path d="M32 6C19.85 6 10 15.85 10 28C10 42.5 27.6 56.2 30.7 58.5C31.48 59.08 32.52 59.08 33.3 58.5C36.4 56.2 54 42.5 54 28C54 15.85 44.15 6 32 6Z" fill="#00B83F" />
+    <circle cx="32" cy="27" r="15.5" fill="#FFFFFF" />
+    <path d="M21.5 26.5L32 18L42.5 26.5" stroke="#003B35" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M24.5 24.8V35.5H39.5V24.8" stroke="#003B35" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="32" cy="27.2" r="2.2" fill="#00B83F" />
+    <circle cx="54" cy="18" r="3.4" fill="#A6EF32" />
+  </g>
+  <text x="256" y="390" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="38" font-weight="800">
+    <tspan fill="#F1F5F4">Anything</tspan><tspan fill="#20C957">Local</tspan>
+  </text>
+  <text x="256" y="426" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="16" font-weight="500" fill="#A3B8B3">
+    Your Local World, One Platform.
+  </text>
+</svg>

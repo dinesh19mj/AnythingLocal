@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="pn-horn" x1="28" y1="36" x2="78" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="65%" stop-color="#E6F2EE" />
+      <stop offset="100%" stop-color="#C8DDD7" />
+    </linearGradient>
+    <linearGradient id="pn-green" x1="20" y1="45" x2="55" y2="85" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#20C957" />
+      <stop offset="100%" stop-color="#008F39" />
+    </linearGradient>
+    <linearGradient id="pn-rim" x1="62" y1="24" x2="90" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22C55E" />
+      <stop offset="100%" stop-color="#007A33" />
+    </linearGradient>
+    <linearGradient id="pn-pedestal" x1="20" y1="92" x2="94" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#CBEFD9" />
+    </linearGradient>
+    <filter id="pn-shadow" x="10" y="76" width="96" height="36" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#005C28" flood-opacity="0.16" />
+    </filter>
+  </defs>
+
+  <!-- Faint background location pin watermark -->
+  <path d="M27 16C20.4 16 15 21.4 15 28C15 36.2 25.4 44.3 26.5 45.2C26.8 45.4 27.2 45.4 27.5 45.2C28.6 44.3 39 36.2 39 28C39 21.4 33.6 16 27 16Z" fill="#00B83F" fill-opacity="0.16" />
+  <circle cx="27" cy="27.5" r="4.5" fill="#E6FAEE" />
+
+  <!-- Round studio pedestal -->
+  <g filter="url(#pn-shadow)">
+    <ellipse cx="56" cy="98" rx="34" ry="9" fill="#BCEAD0" />
+    <ellipse cx="56" cy="94" rx="34" ry="9" fill="url(#pn-pedestal)" />
+  </g>
+  <!-- Soft contact shadow under megaphone -->
+  <ellipse cx="52" cy="93" rx="18" ry="4" fill="#005C28" fill-opacity="0.14" />
+
+  <!-- Megaphone Handle -->
+  <path d="M35 67L44 90C45.2 92.8 48.8 93.8 51.3 92.4L53.8 91C56.1 89.7 56.9 86.7 55.6 84.3L47 64L35 67Z" fill="#00664B" />
+  <path d="M37 67L45.5 88.5C46.3 90.5 48.5 91.2 50.4 90.3L51.5 89.7L43.5 65.5L37 67Z" fill="#008B5E" />
+
+  <!-- Megaphone Back Cap -->
+  <path d="M24 55C20.5 56.8 19.2 61.4 21 65.2L25.5 74.2C27.4 77.9 31.8 79.3 35.4 77.5L46 72.2L34.5 49.5L24 55Z" fill="url(#pn-green)" />
+
+  <!-- Megaphone White Cone Body -->
+  <path d="M34 50L65 26L87 70L45 73L34 50Z" fill="url(#pn-horn)" />
+
+  <!-- Megaphone Front Rim & Inner Cone -->
+  <ellipse cx="76" cy="48" rx="11.5" ry="25" transform="rotate(-26 76 48)" fill="url(#pn-rim)" />
+  <ellipse cx="77.2" cy="47.4" rx="7.8" ry="19.5" transform="rotate(-26 77.2 47.4)" fill="#DFF5EA" />
+  <ellipse cx="76.5" cy="47.8" rx="4.2" ry="7.5" transform="rotate(-26 76.5 47.8)" fill="#00B83F" />
+
+  <!-- Floating Green Sound Wave Bars -->
+  <rect x="85" y="16" width="5.5" height="16" rx="2.75" transform="rotate(24 85 16)" fill="#00B83F" />
+  <rect x="97" y="28" width="5.5" height="17" rx="2.75" transform="rotate(52 97 28)" fill="#20C957" />
+  <rect x="99" y="47" width="5.5" height="15" rx="2.75" transform="rotate(82 99 47)" fill="#00B83F" />
+</svg>

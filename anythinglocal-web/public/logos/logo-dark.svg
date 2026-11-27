@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 60" fill="none">
+  <defs>
+    <linearGradient id="al-pin-d" x1="6" y1="4" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#20C957" />
+      <stop offset="100%" stop-color="#00B83F" />
+    </linearGradient>
+    <linearGradient id="al-orb-d" x1="2" y1="38" x2="56" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A6EF32" />
+      <stop offset="100%" stop-color="#20C957" />
+    </linearGradient>
+  </defs>
+  <!-- Emblem -->
+  <g transform="translate(2, 2) scale(0.88)">
+    <ellipse cx="32" cy="34" rx="28" ry="11" transform="rotate(-18 32 34)" stroke="url(#al-orb-d)" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="68 18" />
+    <path d="M32 6C19.85 6 10 15.85 10 28C10 42.5 27.6 56.2 30.7 58.5C31.48 59.08 32.52 59.08 33.3 58.5C36.4 56.2 54 42.5 54 28C54 15.85 44.15 6 32 6Z" fill="url(#al-pin-d)" />
+    <circle cx="32" cy="27" r="15.5" fill="#062D2B" />
+    <path d="M21.5 26.5L32 18L42.5 26.5" stroke="#F1F5F4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M24.5 24.8V35.5H39.5V24.8" stroke="#F1F5F4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="32" cy="27.2" r="2.2" fill="#A6EF32" />
+    <path d="M28.2 34.5C28.5 31.8 30.1 30.5 32 30.5C33.9 30.5 35.5 31.8 35.8 34.5" stroke="#20C957" stroke-width="2.1" stroke-linecap="round" />
+    <circle cx="27.2" cy="28.6" r="1.5" fill="#F1F5F4" />
+    <circle cx="36.8" cy="28.6" r="1.5" fill="#F1F5F4" />
+    <circle cx="54" cy="18" r="3.4" fill="#A6EF32" />
+  </g>
+  <!-- Wordmark -->
+  <text x="64" y="38" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="25" font-weight="800" letter-spacing="-0.6">
+    <tspan fill="#F1F5F4">Anything</tspan><tspan fill="#20C957">Local</tspan>
+  </text>
+  <circle cx="249" cy="24" r="3" fill="#A6EF32" />
+</svg>
