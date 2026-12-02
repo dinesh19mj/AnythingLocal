@@ -116,6 +116,16 @@ const MOBILE_CATEGORIES = [
     image: "/images/categories/professional.jpg",
   },
   {
+    label: "Jewellery Work",
+    href: "/categories/jewellery-work",
+    image: "/images/categories/jewellery-work.jpg",
+  },
+  {
+    label: "Property Sale (Land)",
+    href: "/categories/property-sale-land",
+    image: "/images/categories/property-sale-land.jpg",
+  },
+  {
     label: "Other Services",
     href: "/categories/other-services",
     image: "/images/categories/other-services.jpg",

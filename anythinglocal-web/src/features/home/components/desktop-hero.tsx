@@ -77,7 +77,7 @@ const QUICK_CATEGORIES = [
   },
   {
     label: "All Categories",
-    count: "12 verticals",
+    count: "14 verticals",
     href: "/categories",
     isAccent: true,
   },

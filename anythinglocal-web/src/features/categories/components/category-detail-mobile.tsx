@@ -52,6 +52,8 @@ const CATEGORY_GRADIENTS: Record<string, string> = {
   transportation: "from-[#EEF2FF] via-[#FFFFFF] to-[#E8FAF0]",
   "professional-services": "from-[#EDF5FF] via-[#FFFFFF] to-[#F4F0FF]",
   "other-services": "from-[#ECFAF2] via-[#FFFFFF] to-[#F5F8F5]",
+  "jewellery-work": "from-[#FFF3E8] via-[#FFFFFF] to-[#FFF8EC]",
+  "property-sale-land": "from-[#E6FAF0] via-[#FFFFFF] to-[#F0FBF4]",
 };
 
 export function CategoryDetailMobile({

@@ -11,4 +11,6 @@ export const CATEGORY_IMAGES: Record<string, string> = {
   transportation: "/images/categories/rentals.jpg",
   "professional-services": "/images/categories/professional.jpg",
   "other-services": "/images/categories/other-services.jpg",
+  "jewellery-work": "/images/categories/jewellery-work.jpg",
+  "property-sale-land": "/images/categories/property-sale-land.jpg",
 };
