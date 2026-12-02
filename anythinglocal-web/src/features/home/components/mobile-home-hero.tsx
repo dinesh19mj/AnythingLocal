@@ -334,19 +334,23 @@ export function MobileHomeHero() {
             className="group flex w-[calc((100%-2.25rem)/4)] shrink-0 snap-start flex-col items-center text-center active:scale-95"
           >
             {"isMore" in item ? (
-              <div className="relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden rounded-b-2xl rounded-t-full bg-gradient-to-b from-[#E6F8EC] via-[#D4F3DF] to-[#9CE8B7] shadow-soft">
-                <div className="absolute inset-x-0 bottom-0 h-[24%] bg-[#6EE798]/55" />
-                <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm transition-transform duration-200 group-hover:scale-105">
-                  <LayoutGrid className="h-5 w-5" />
-                </span>
+              <div className="aspect-square w-full rounded-b-2xl rounded-t-full border border-brand-borderLight bg-white p-[3px] shadow-soft dark:border-white/15 dark:bg-card">
+                <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-b-2xl rounded-t-full bg-gradient-to-b from-[#E6F8EC] via-[#D4F3DF] to-[#9CE8B7]">
+                  <div className="absolute inset-x-0 bottom-0 h-[24%] bg-[#6EE798]/55" />
+                  <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm transition-transform duration-200 group-hover:scale-105">
+                    <LayoutGrid className="h-5 w-5" />
+                  </span>
+                </div>
               </div>
             ) : (
-              <div className="relative aspect-square w-full overflow-hidden rounded-b-2xl rounded-t-full bg-muted shadow-soft ring-1 ring-black/[0.04]">
-                <img
-                  src={item.image}
-                  alt={item.label}
-                  className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
-                />
+              <div className="aspect-square w-full rounded-b-2xl rounded-t-full border border-brand-borderLight bg-white p-[3px] shadow-soft dark:border-white/15 dark:bg-card">
+                <div className="relative h-full w-full overflow-hidden rounded-b-2xl rounded-t-full bg-muted">
+                  <img
+                    src={item.image}
+                    alt={item.label}
+                    className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
+                  />
+                </div>
               </div>
             )}
 

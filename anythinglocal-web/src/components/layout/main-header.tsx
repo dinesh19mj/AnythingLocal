@@ -48,9 +48,9 @@ export function MainHeader() {
       )}
     >
       {/* MOBILE TOP BAR (< lg): Logo Left | Location Selector Right */}
-      <div className="container flex h-14 items-center justify-between gap-3 lg:hidden">
+      <div className="container flex h-16 items-center justify-between gap-3 lg:hidden">
         <Link href="/" className="flex shrink-0 items-center">
-          <BrandLogo variant="auto" height={38} />
+          <BrandLogo variant="auto" height={52} />
         </Link>
 
         <LocationSelector compact className="rounded-full px-3" />
@@ -186,7 +186,7 @@ export function MainHeader() {
           />
           <div className="fixed inset-y-0 right-0 flex w-80 max-w-[85vw] flex-col border-l border-border bg-card p-5 shadow-elevated">
             <div className="flex items-center justify-between border-b border-border pb-4">
-              <BrandLogo height={30} />
+              <BrandLogo height={40} />
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
